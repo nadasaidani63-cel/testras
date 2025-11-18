@@ -64,15 +64,20 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       <div className="relative w-full max-w-md">
         <div className="bg-card rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 hover:shadow-3xl animate-fade-in">
           <div className="bg-gradient-to-r from-primary to-primary/80 p-8 text-center">
-            <div className="flex items-center justify-center gap-3 mb-4">
+            
+            {/* ✅ CORRECTION: Utilisation de Flexbox pour aligner le logo et le titre sur la même ligne */}
+            <div className="flex items-center justify-center gap-3">
               <img
                 src="/assets/app-logo/logo.png"
                 alt="ZigZag Logo"
-                className="h-12 w-12 drop-shadow-lg"
+                // ✅ CLASSE DEMANDÉE : h-20 w-40. Cela déformera le logo s'il est carré.
+                className="h-12 w-12" 
               />
-              <h1 className="text-3xl font-bold text-white">ZigZag Delivery</h1>
+              {/* ✅ ALIGNEMENT VERTICAL : my-auto centre le titre à côté du logo */}
+              <h1 className="text-3xl font-bold text-white my-auto">ZigZag Delivery</h1>
             </div>
-            <p className="text-primary-foreground/80 text-sm">Autonomous Robot Delivery Service</p>
+            
+            <p className="text-primary-foreground/80 text-sm mt-2">Autonomous Robot Delivery Service</p>
           </div>
 
           <form onSubmit={handleLogin} className="p-8 space-y-6">

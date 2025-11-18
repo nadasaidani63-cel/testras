@@ -22,31 +22,44 @@ interface MainInterfaceProps {
   onLogout: () => void
 }
 
+// -----------------------------------------------------------
+// ✅ CHEMINS CORRIGÉS ET SIMPLIFIÉS
+// -----------------------------------------------------------
+
 const PRODUCTS = [
-  { id: '1', restaurant: 'Fast Bites', name: 'Burger Deluxe', price: 8.99, weight: 0.35, image: '/assets/food-options/400395607_339922695318560_7290357781403909190_n.jpg' },
-  { id: '2', restaurant: 'Fast Bites', name: 'French Fries', price: 3.99, weight: 0.25, image: '/assets/food-options/413199675_834343668494665_5020857465526300079_n.jpg' },
-  { id: '3', restaurant: 'Fast Bites', name: 'Chicken Sandwich', price: 7.99, weight: 0.4, image: '/assets/food-options/436725473_761304199321249_4881418697864115765_n.jpg' },
-  { id: '4', restaurant: 'Fast Bites', name: 'Soft Drink', price: 2.49, weight: 0.5, image: '/assets/food-options/462641164_922152653189706_4065400594249372658_n.jpg' },
-  { id: '5', restaurant: 'Pizza Paradise', name: 'Margherita Pizza', price: 12.99, weight: 0.8, image: '/assets/food-options/536184403_1821050258480707_7985469006004104533_n.jpg' },
-  { id: '6', restaurant: 'Pizza Paradise', name: 'Pepperoni Pizza', price: 14.99, weight: 0.85, image: '/assets/food-options/581925291_4111602602440503_696512365824747281_n.jpg' },
-  { id: '7', restaurant: 'Pizza Paradise', name: 'Garlic Bread', price: 4.99, weight: 0.3, image: '/assets/food-options/581988979_844291951626057_5025781279743044667_n.jpg' },
-  { id: '8', restaurant: 'Pizza Paradise', name: 'Caesar Salad', price: 6.99, weight: 0.4, image: '/assets/food-options/581997702_25071615132496024_5666212757970662363_n.jpg' },
-  { id: '9', restaurant: 'Dragon Wok', name: 'Pad Thai', price: 9.99, weight: 0.5, image: '/assets/food-options/582013952_1479190090390758_3052609794355197132_n.jpg' },
-  { id: '10', restaurant: 'Dragon Wok', name: 'Sushi Roll Set', price: 11.99, weight: 0.35, image: '/assets/food-options/582020628_1728249781205707_1164131199476181343_n.jpg' },
-  { id: '11', restaurant: 'Dragon Wok', name: 'Spring Rolls', price: 5.99, weight: 0.25, image: '/assets/food-options/582032819_861449789742837_6483966944149570463_n.jpg' },
-  { id: '12', restaurant: 'Dragon Wok', name: 'Fried Rice', price: 8.49, weight: 0.45, image: '/assets/food-options/582100635_4168254913414560_1681824761155323839_n.jpg' },
-  { id: '13', restaurant: 'Sweet Treats', name: 'Chocolate Cake', price: 6.99, weight: 0.4, image: '/assets/food-options/582110274_3558512514290472_6272473888328402340_n.jpg' },
-  { id: '14', restaurant: 'Sweet Treats', name: 'Ice Cream Sundae', price: 5.49, weight: 0.3, image: '/assets/food-options/582251443_779887845086941_4110021615693661150_n.jpg' },
-  { id: '15', restaurant: 'Sweet Treats', name: 'Donut Box (6pcs)', price: 7.99, weight: 0.35, image: '/assets/food-options/582339028_1422153042905121_4111396658920900459_n.jpg' },
-  { id: '16', restaurant: 'Sweet Treats', name: 'Brownie', price: 3.99, weight: 0.15, image: '/assets/food-options/582347260_826907610195905_6409640182491327633_n.jpg' },
+  // --- Fast Bites ---
+  { id: '1', restaurant: 'Fast Bites', name: 'Burger Deluxe', price: 8.99, weight: 0.35, image: '/assets/food-options/burger-deluxe.jpg' },
+  { id: '2', restaurant: 'Fast Bites', name: 'French Fries', price: 3.99, weight: 0.25, image: '/assets/food-options/french-fries.jpg' },
+  { id: '3', restaurant: 'Fast Bites', name: 'Chicken Sandwich', price: 7.99, weight: 0.4, image: '/assets/food-options/chicken-sandwich.jpg' },
+  { id: '4', restaurant: 'Fast Bites', name: 'Soft Drink', price: 2.49, weight: 0.5, image: '/assets/food-options/soft-drink.jpg' },
+  // --- Pizza Paradise ---
+  { id: '5', restaurant: 'Pizza Paradise', name: 'Margherita Pizza', price: 12.99, weight: 0.8, image: '/assets/food-options/margherita-pizza.jpg' },
+  { id: '6', restaurant: 'Pizza Paradise', name: 'Pepperoni Pizza', price: 14.99, weight: 0.85, image: '/assets/food-options/pepperoni-pizza.jpg' },
+  { id: '7', restaurant: 'Pizza Paradise', name: 'Garlic Bread', price: 4.99, weight: 0.3, image: '/assets/food-options/garlic-bread.jpg' },
+  { id: '8', restaurant: 'Pizza Paradise', name: 'Caesar Salad', price: 6.99, weight: 0.4, image: '/assets/food-options/caesar-salad.jpg' },
+  // --- Dragon Wok ---
+  { id: '9', restaurant: 'Dragon Wok', name: 'Pad Thai', price: 9.99, weight: 0.5, image: '/assets/food-options/pad-thai.jpg' },
+  { id: '10', restaurant: 'Dragon Wok', name: 'Sushi Roll Set', price: 11.99, weight: 0.35, image: '/assets/food-options/sushi-roll-set.jpg' },
+  { id: '11', restaurant: 'Dragon Wok', name: 'Spring Rolls', price: 5.99, weight: 0.25, image: '/assets/food-options/spring-rolls.jpg' },
+  { id: '12', restaurant: 'Dragon Wok', name: 'Fried Rice', price: 8.49, weight: 0.45, image: '/assets/food-options/fried-rice.jpg' },
+  // --- Sweet Treats ---
+  { id: '13', restaurant: 'Sweet Treats', name: 'Chocolate Cake', price: 6.99, weight: 0.4, image: '/assets/food-options/chocolate-cake.jpg' },
+  { id: '14', restaurant: 'Sweet Treats', name: 'Ice Cream Sundae', price: 5.49, weight: 0.3, image: '/assets/food-options/ice-cream-sundae.jpg' },
+  { id: '15', restaurant: 'Sweet Treats', name: 'Donut Box (6pcs)', price: 7.99, weight: 0.35, image: '/assets/food-options/donut-box.jpg' },
+  { id: '16', restaurant: 'Sweet Treats', name: 'Brownie', price: 3.99, weight: 0.15, image: '/assets/food-options/brownie.jpg' },
 ]
 
 const RESTAURANT_IMAGES: { [key: string]: string } = {
-  'Fast Bites': '/assets/restaurants-options/529958770_808758254915321_624358098634372782_n.png',
-  'Pizza Paradise': '/assets/restaurants-options/581969405_796720400030091_6289884139216933107_n.png',
-  'Dragon Wok': '/assets/restaurants-options/582001985_1165669955633037_8988467238913248396_n.png',
-  'Sweet Treats': '/assets/restaurants-options/582032226_1406039514861386_1270996996283152182_n.png',
+  // --- Logos des restaurants corrigés ---
+  'Fast Bites': '/assets/restaurants-options/fast-bites-logo.png',
+  'Pizza Paradise': '/assets/restaurants-options/pizza-paradise-logo.png',
+  'Dragon Wok': '/assets/restaurants-options/dragon-wok-logo.png',
+  'Sweet Treats': '/assets/restaurants-options/sweet-treats-logo.png',
 }
+
+// -----------------------------------------------------------
+// Reste du composant (inchangé)
+// -----------------------------------------------------------
 
 export default function MainInterface({ 
   cartItems, 
@@ -102,9 +115,9 @@ export default function MainInterface({
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/app-logo/logo.png"
+              src="/assets/app-logo/logo.png" // L'image du logo était déjà corrigée
               alt="ZigZag Logo"
-              className="h-10 w-10 drop-shadow-lg"
+             className="h-15 w-15 drop-shadow-lg"
             />
             <div>
               <h1 className="text-2xl font-bold">ZigZag Delivery</h1>

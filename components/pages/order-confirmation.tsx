@@ -2,8 +2,14 @@
 
 import { useState, useMemo } from 'react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 
+// ⚠️ ASSUREZ-VOUS QUE LE CHEMIN CI-DESSOUS EST CORRECT
+// Si votre fichier de carte est dans 'components/google-map-selection.tsx', utilisez ce chemin :
+import GoogleMapSelection from '@/components/google-map-selection' 
+// S'il est dans 'components/', utilisez: import GoogleMapSelection from './google-map-selection'
+
+
+// --- Interfaces ---
 interface CartItem {
   id: string
   name: string
@@ -18,6 +24,15 @@ interface OrderConfirmationProps {
   onProceedToPayment: () => void
 }
 
+// ✅ NOUVEAU: Interface pour stocker la sélection de la carte
+interface Coordinates {
+    lat: number;
+    lng: number;
+    formattedAddress: string; 
+}
+// --- Fin des Interfaces ---
+
+
 const DELIVERY_OPTIONS = [
   { id: 'robot-car', name: 'Autonomous Robot Car', description: 'Ground delivery', icon: '🤖', time: '15-20 min' },
   { id: 'drone', name: 'Delivery Drone', description: 'Aerial delivery', icon: '🛸', time: '10-15 min', maxWeight: 2 },
@@ -29,7 +44,8 @@ export default function OrderConfirmation({
   onBack,
   onProceedToPayment,
 }: OrderConfirmationProps) {
-  const [deliveryAddress, setDeliveryAddress] = useState('')
+  // ✅ MODIFIÉ: Utilisation de mapSelection au lieu de deliveryAddress
+  const [mapSelection, setMapSelection] = useState<Coordinates | null>(null) 
   const [selectedDelivery, setSelectedDelivery] = useState('hybrid')
   const [showWeightAlert, setShowWeightAlert] = useState(false)
   const [attemptedProceed, setAttemptedProceed] = useState(false)
@@ -47,12 +63,13 @@ export default function OrderConfirmation({
 
   const availableDeliveryOptions = useMemo(() => {
     return DELIVERY_OPTIONS.map(option => {
-      if (option.id === 'drone' && isWeightExceeded) {
-        return { ...option, disabled: true, reason: 'Exceeds weight limit (2 kg)' }
+      // Pour l'exemple, j'ai rendu le drone indisponible si > 2kg
+      if (option.id === 'drone' && option.maxWeight && totalWeight > option.maxWeight) {
+        return { ...option, disabled: true, reason: `Exceeds drone limit (${option.maxWeight} kg)` }
       }
       return { ...option, disabled: false }
     })
-  }, [isWeightExceeded])
+  }, [totalWeight])
 
   const handleProceedToPayment = () => {
     setAttemptedProceed(true)
@@ -62,7 +79,8 @@ export default function OrderConfirmation({
       return
     }
 
-    if (!deliveryAddress.trim()) {
+    // ✅ MODIFIÉ: Vérifie si mapSelection existe
+    if (!mapSelection) {
       return
     }
 
@@ -133,29 +151,30 @@ export default function OrderConfirmation({
             <div className="bg-card rounded-xl shadow-md border border-border p-6 transform transition-all hover:shadow-lg animate-fade-in" style={{ animationDelay: '0.1s' }}>
               <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
                 <span className="text-2xl">📍</span>
-                Delivery Address
+                Delivery Location
               </h2>
               
               <div className="space-y-3">
-                <div className={`relative transition-all ${isWeightExceeded ? 'opacity-50 cursor-not-allowed' : ''}`}>
-                  <input
-                    type="text"
-                    placeholder={isWeightExceeded ? "Remove items to enter address..." : "Enter your delivery address"}
-                    value={deliveryAddress}
-                    onChange={(e) => setDeliveryAddress(e.target.value)}
+                {/* ✅ NOUVEAU: Utilisation du composant de carte */}
+                <GoogleMapSelection 
                     disabled={isWeightExceeded}
-                    className={`w-full px-4 py-3 border-2 rounded-lg bg-secondary focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all ${
-                      isWeightExceeded 
-                        ? 'border-destructive/30 text-muted-foreground' 
-                        : 'border-border'
-                    }`}
-                  />
-                </div>
-                {isWeightExceeded && (
-                  <p className="text-sm text-destructive font-semibold">Address input is disabled until weight is under 5 kg</p>
+                    mapSelection={mapSelection}
+                    onSelect={setMapSelection}
+                />
+
+                {/* Affichage de l'adresse sélectionnée sous la carte */}
+                {mapSelection && (
+                    <div className="p-3 bg-secondary rounded-lg border border-border">
+                        <p className="text-sm font-semibold text-foreground">Selected Address:</p>
+                        <p className="text-muted-foreground">{mapSelection.formattedAddress}</p>
+                    </div>
                 )}
-                {attemptedProceed && !isWeightExceeded && !deliveryAddress.trim() && (
-                  <p className="text-sm text-destructive">Delivery address is required</p>
+              
+                {isWeightExceeded && (
+                  <p className="text-sm text-destructive font-semibold">Map selection is disabled until weight is under {MAX_WEIGHT} kg</p>
+                )}
+                {attemptedProceed && !isWeightExceeded && !mapSelection && (
+                  <p className="text-sm text-destructive">A delivery location must be selected on the map</p>
                 )}
               </div>
             </div>
@@ -187,7 +206,9 @@ export default function OrderConfirmation({
                       </div>
                       {option.disabled && (
                         <div className="text-right">
-                          <p className="text-xs text-destructive font-semibold">{option.reason}</p>
+                          {('reason' in option) && option.reason && (
+                            <p className="text-xs text-destructive font-semibold">{option.reason}</p>
+                          )}
                         </div>
                       )}
                     </div>
@@ -228,7 +249,8 @@ export default function OrderConfirmation({
               <div className="space-y-2 pt-4">
                 <Button
                   onClick={handleProceedToPayment}
-                  disabled={isWeightExceeded || (attemptedProceed && !deliveryAddress.trim())}
+                  // ✅ MODIFIÉ: Vérifie si mapSelection est faite
+                  disabled={isWeightExceeded || (attemptedProceed && !mapSelection)}
                   className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold py-3 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105 active:scale-95"
                 >
                   {isWeightExceeded ? 'Reduce Weight to Continue' : 'Proceed to Payment'}

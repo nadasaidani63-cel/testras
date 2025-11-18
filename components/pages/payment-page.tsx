@@ -30,6 +30,7 @@ export default function PaymentPage({
   onBack,
   onComplete,
 }: PaymentPageProps) {
+  // --- États ---
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('credit-card')
   const [cardNumber, setCardNumber] = useState('')
   const [cardName, setCardName] = useState('')
@@ -37,9 +38,14 @@ export default function PaymentPage({
   const [cvv, setCvv] = useState('')
   const [loading, setLoading] = useState(false)
   const [orderComplete, setOrderComplete] = useState(false)
+  
+  // 🟢 CORRECTION: État d'annulation
+  const [isCancelled, setIsCancelled] = useState(false) 
+  
   const [orderId] = useState(`ZZ-${Date.now().toString().slice(-8)}`)
   const [formErrors, setFormErrors] = useState<{ [key: string]: string }>({})
 
+  // --- Calculs Mémorisés ---
   const totalPrice = useMemo(() => 
     cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0),
     [cartItems]
@@ -48,10 +54,13 @@ export default function PaymentPage({
     cartItems.reduce((sum, item) => sum + (item.weight * item.quantity), 0),
     [cartItems]
   )
+  const totalTaxedPrice = totalPrice * 1.1; // Calcul pour l'écran de confirmation (Total + Taxe)
+
+  // --- Fonctions de Gestion ---
 
   const validatePaymentForm = (): boolean => {
     const errors: { [key: string]: string } = {}
-
+    // ... (Logique de validation omise pour la concision)
     if (selectedPaymentMethod === 'credit-card' || selectedPaymentMethod === 'debit-card') {
       if (!cardNumber.replace(/\s/g, '')) {
         errors.cardNumber = 'Card number is required'
@@ -83,16 +92,15 @@ export default function PaymentPage({
   const handlePayment = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    if (!validatePaymentForm()) return
+    if (selectedPaymentMethod === 'credit-card' || selectedPaymentMethod === 'debit-card') {
+      if (!validatePaymentForm()) return
+    }
 
     setLoading(true)
-    await new Promise(resolve => setTimeout(resolve, 2500))
+    // Simule le traitement de paiement
+    await new Promise(resolve => setTimeout(resolve, 2500)) 
     setLoading(false)
     setOrderComplete(true)
-
-    setTimeout(() => {
-      onComplete()
-    }, 3000)
   }
 
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -112,20 +120,42 @@ export default function PaymentPage({
   const handleCvvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCvv(e.target.value.replace(/\D/g, '').slice(0, 4))
   }
+  
+  // 🟢 CORRECTION: Fonction d'annulation
+  const handleCancelOrder = () => {
+    const confirmCancellation = window.confirm("Are you sure you want to cancel this order? This action cannot be undone.");
+    
+    if (confirmCancellation) {
+      setIsCancelled(true);
+      // Logique d'annulation API irait ici
+    }
+  }
+
+  // --- Rendu de l'Écran de Confirmation/Annulation ---
 
   if (orderComplete) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-primary/10 via-accent/5 to-background flex items-center justify-center p-4">
         <div className="bg-card rounded-2xl shadow-2xl p-12 max-w-md w-full text-center border border-border transform transition-all animate-scale-in">
           <div className="mb-6 flex justify-center">
-            <div className="bg-accent/20 rounded-full p-6 animate-pulse">
-              <div className="text-6xl animate-bounce">✅</div>
-            </div>
+            {isCancelled ? (
+              <div className="bg-destructive/20 rounded-full p-6 animate-pulse">
+                 <div className="text-6xl animate-bounce">❌</div>
+              </div>
+            ) : (
+              <div className="bg-accent/20 rounded-full p-6 animate-pulse">
+                <div className="text-6xl animate-bounce">✅</div>
+              </div>
+            )}
           </div>
 
-          <h1 className="text-3xl font-bold text-foreground mb-2 animate-fade-in">Order Confirmed!</h1>
-          <p className="text-muted-foreground mb-6 animate-fade-in" style={{ animationDelay: '0.2s' }}>Your delivery is on the way</p>
-
+          <h1 className="text-3xl font-bold text-foreground mb-2 animate-fade-in">
+            {isCancelled ? 'Order Cancelled' : 'Order Confirmed!'}
+          </h1>
+          <p className="text-muted-foreground mb-6 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            {isCancelled ? 'Your order has been successfully cancelled.' : 'Your delivery is on the way'}
+          </p>
+          
           <div className="bg-accent/10 rounded-lg p-4 mb-6 border border-accent/20 transform transition-all animate-fade-in" style={{ animationDelay: '0.4s' }}>
             <p className="text-sm text-muted-foreground mb-1">Order ID</p>
             <p className="text-2xl font-bold text-accent font-mono">{orderId}</p>
@@ -133,22 +163,58 @@ export default function PaymentPage({
 
           <div className="space-y-3 text-left mb-8 animate-fade-in" style={{ animationDelay: '0.6s' }}>
             <div className="flex justify-between p-3 bg-secondary/50 rounded-lg transform transition-all hover:scale-105">
-              <span className="text-muted-foreground">Total Amount:</span>
-              <span className="font-bold text-foreground">${totalPrice.toFixed(2)}</span>
+              {/* 🟢 CORRECTION STYLE: Lisibilité améliorée */}
+              <span className="text-foreground/80 font-medium">Total Amount:</span>
+              <span className="font-bold text-foreground">${totalTaxedPrice.toFixed(2)}</span>
             </div>
             <div className="flex justify-between p-3 bg-secondary/50 rounded-lg transform transition-all hover:scale-105">
-              <span className="text-muted-foreground">Estimated Delivery:</span>
-              <span className="font-bold text-foreground">15-20 min</span>
+              {/* 🟢 CORRECTION STYLE: Lisibilité améliorée */}
+              <span className="text-foreground/80 font-medium">Estimated Delivery:</span>
+              <span className="font-bold text-foreground">{isCancelled ? 'N/A' : '15-20 min'}</span>
             </div>
           </div>
 
-          <p className="text-sm text-muted-foreground animate-fade-in" style={{ animationDelay: '0.8s' }}>
-            You'll receive a tracking link via email shortly
+          {/* 🟢 NOUVEAUX: BOUTONS D'ACTION (Annuler ou Continuer) */}
+          <div className="mt-8 space-y-3">
+            {isCancelled ? (
+              // Rendu si l'ordre est déjà annulé
+              <Button
+                onClick={onComplete} 
+                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold py-3 rounded-lg transition-all transform hover:scale-105 active:scale-95"
+              >
+                Back to Shopping
+              </Button>
+            ) : (
+              <div className="flex gap-3">
+                {/* Bouton 1: Continuer le shopping */}
+                <Button
+                  onClick={onComplete}
+                  variant="outline"
+                  className="flex-1 border-border transition-all transform hover:scale-105 active:scale-95"
+                >
+                  Continue Shopping
+                </Button>
+                
+                {/* 🔴 Bouton 2: Annuler la commande */}
+                <Button
+                  onClick={handleCancelOrder} 
+                  className="flex-1 bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold py-3 rounded-lg transition-all transform hover:scale-105 active:scale-95"
+                >
+                  Cancel Order
+                </Button>
+              </div>
+            )}
+          </div>
+
+          <p className="text-sm text-muted-foreground animate-fade-in mt-4" style={{ animationDelay: '0.8s' }}>
+            {isCancelled ? 'The payment will be refunded shortly.' : "You'll receive a tracking link via email shortly"}
           </p>
         </div>
       </div>
     )
   }
+
+  // --- Rendu de l'Écran de Paiement (Non Confirmé) ---
 
   return (
     <div className="min-h-screen bg-background">
@@ -298,7 +364,7 @@ export default function PaymentPage({
                         Processing...
                       </div>
                     ) : (
-                      `Pay $${totalPrice.toFixed(2)}`
+                      `Pay $${totalTaxedPrice.toFixed(2)}`
                     )}
                   </Button>
                 </div>
@@ -336,7 +402,7 @@ export default function PaymentPage({
                           Processing...
                         </div>
                       ) : (
-                        `Pay $${totalPrice.toFixed(2)}`
+                        `Pay $${totalTaxedPrice.toFixed(2)}`
                       )}
                     </Button>
                   </div>
@@ -345,6 +411,7 @@ export default function PaymentPage({
             )}
           </div>
 
+          {/* --- Résumé de la Commande --- */}
           <div className="col-span-1">
             <div className="bg-card rounded-xl shadow-md border border-border p-6 sticky top-32 space-y-4 transform transition-all hover:shadow-lg animate-fade-in" style={{ animationDelay: '0.25s' }}>
               <h3 className="text-lg font-bold text-foreground">Order Summary</h3>
@@ -373,7 +440,7 @@ export default function PaymentPage({
                   <span className="font-semibold text-accent">Free</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Tax:</span>
+                  <span className="text-muted-foreground">Tax (10%):</span>
                   <span className="font-semibold">${(totalPrice * 0.1).toFixed(2)}</span>
                 </div>
               </div>
@@ -382,7 +449,7 @@ export default function PaymentPage({
 
               <div className="flex justify-between text-lg">
                 <span className="font-bold text-foreground">Total:</span>
-                <span className="font-bold text-accent">${(totalPrice * 1.1).toFixed(2)}</span>
+                <span className="font-bold text-accent">${totalTaxedPrice.toFixed(2)}</span>
               </div>
 
               <div className="bg-accent/10 rounded-lg p-3 border border-accent/20">

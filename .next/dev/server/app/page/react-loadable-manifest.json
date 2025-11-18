@@ -1,1 +1,11 @@
-{}
+{
+  "[project]/testras/components/MapClient.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/testras/components/MapClient.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/6fe79_c6cc56c7._.js",
+      "static/chunks/testras_components_MapClient_tsx_f14642db._.js",
+      "static/chunks/6fe79_leaflet_dist_leaflet_7462d190.css",
+      "static/chunks/testras_components_MapClient_tsx_137de287._.js"
+    ]
+  }
+}
