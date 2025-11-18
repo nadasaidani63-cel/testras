@@ -20,26 +20,21 @@ function Table({ className, ...props }: React.ComponentProps<'table'>) {
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
+  // 🟢 CORRECTION D'HYDRATATION : Compacté pour éviter les nœuds d'espace.
   return (
-    <thead
-      data-slot="table-header"
-      className={cn('[&_tr]:border-b', className)}
-      {...props}
-    />
+    <thead data-slot="table-header" className={cn('[&_tr]:border-b', className)} {...props}>{props.children}</thead>
   )
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<'tbody'>) {
+  // 🟢 CORRECTION D'HYDRATATION : Compacté.
   return (
-    <tbody
-      data-slot="table-body"
-      className={cn('[&_tr:last-child]:border-0', className)}
-      {...props}
-    />
+    <tbody data-slot="table-body" className={cn('[&_tr:last-child]:border-0', className)} {...props}>{props.children}</tbody>
   )
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
+  // 🟢 CORRECTION D'HYDRATATION : Compacté.
   return (
     <tfoot
       data-slot="table-footer"
@@ -48,7 +43,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
         className,
       )}
       {...props}
-    />
+    >{props.children}</tfoot>
   )
 }
 

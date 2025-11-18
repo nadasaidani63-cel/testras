@@ -124,13 +124,15 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$n
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/components/ui/button.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/components/ui/input.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/lib/utils.ts [app-client] (ecmascript)"); // Assurez-vous d'avoir une fonction 'cn' (utility pour combiner Tailwind CSS)
 ;
 var _s = __turbopack_context__.k.signature();
 'use client';
 ;
 ;
 ;
-function LoginPage({ onLogin }) {
+;
+function LoginPage({ onLoginWithRole }) {
     _s();
     const [email, setEmail] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [password, setPassword] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
@@ -138,6 +140,8 @@ function LoginPage({ onLogin }) {
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [error, setError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [rememberMe, setRememberMe] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    // 🟢 NOUVEL ÉTAT : Rôle de l'utilisateur
+    const [role, setRole] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('client');
     const validateForm = ()=>{
         setError('');
         if (!email.trim()) {
@@ -162,9 +166,13 @@ function LoginPage({ onLogin }) {
         e.preventDefault();
         if (!validateForm()) return;
         setLoading(true);
+        // --- SIMULATION D'APPEL API ---
         await new Promise((resolve)=>setTimeout(resolve, 1500));
+        // Ici, en réalité, vous vérifieriez le rôle de l'utilisateur dans la base de données 
+        // en fonction de l'email/mot de passe et du rôle sélectionné.
         setLoading(false);
-        onLogin();
+        // 🟢 PASSAGE DU RÔLE À LA FONCTION DE REDIRECTION/LOGIQUE PARENTE
+        onLoginWithRole(role);
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "min-h-screen bg-gradient-to-br from-primary via-primary/95 to-primary/90 flex items-center justify-center p-4",
@@ -176,7 +184,7 @@ function LoginPage({ onLogin }) {
                         className: "absolute top-10 right-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-pulse"
                     }, void 0, false, {
                         fileName: "[project]/testras/components/pages/login-page.tsx",
-                        lineNumber: 60,
+                        lineNumber: 75,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -186,13 +194,13 @@ function LoginPage({ onLogin }) {
                         }
                     }, void 0, false, {
                         fileName: "[project]/testras/components/pages/login-page.tsx",
-                        lineNumber: 61,
+                        lineNumber: 76,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/testras/components/pages/login-page.tsx",
-                lineNumber: 59,
+                lineNumber: 74,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -209,11 +217,10 @@ function LoginPage({ onLogin }) {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                             src: "/assets/app-logo/logo.png",
                                             alt: "ZigZag Logo",
-                                            // ✅ CLASSE DEMANDÉE : h-20 w-40. Cela déformera le logo s'il est carré.
                                             className: "h-12 w-12"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 70,
+                                            lineNumber: 84,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -221,13 +228,13 @@ function LoginPage({ onLogin }) {
                                             children: "ZigZag Delivery"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 77,
+                                            lineNumber: 89,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 69,
+                                    lineNumber: 83,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -235,13 +242,13 @@ function LoginPage({ onLogin }) {
                                     children: "Autonomous Robot Delivery Service"
                                 }, void 0, false, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 80,
+                                    lineNumber: 92,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                            lineNumber: 66,
+                            lineNumber: 81,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -256,7 +263,7 @@ function LoginPage({ onLogin }) {
                                             children: "⚠️"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 86,
+                                            lineNumber: 98,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -264,14 +271,63 @@ function LoginPage({ onLogin }) {
                                             children: error
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 87,
+                                            lineNumber: 99,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 85,
+                                    lineNumber: 97,
                                     columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-2",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            className: "block text-sm font-medium text-foreground",
+                                            children: "Connexion en tant que"
+                                        }, void 0, false, {
+                                            fileName: "[project]/testras/components/pages/login-page.tsx",
+                                            lineNumber: 105,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex space-x-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    type: "button",
+                                                    onClick: ()=>setRole('client'),
+                                                    // Utilise cn() si disponible, sinon utilisez une classe conditionnelle simple
+                                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex-1 font-semibold transition-all duration-300", role === 'client' ? "bg-accent hover:bg-accent/90 text-accent-foreground shadow-md" : "bg-secondary hover:bg-secondary/80 text-foreground"),
+                                                    disabled: loading,
+                                                    children: "Client"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/testras/components/pages/login-page.tsx",
+                                                    lineNumber: 109,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    type: "button",
+                                                    onClick: ()=>setRole('admin'),
+                                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex-1 font-semibold transition-all duration-300", role === 'admin' ? "bg-accent hover:bg-accent/90 text-accent-foreground shadow-md" : "bg-secondary hover:bg-secondary/80 text-foreground"),
+                                                    disabled: loading,
+                                                    children: "Administrateur"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/testras/components/pages/login-page.tsx",
+                                                    lineNumber: 123,
+                                                    columnNumber: 21
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/testras/components/pages/login-page.tsx",
+                                            lineNumber: 108,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/testras/components/pages/login-page.tsx",
+                                    lineNumber: 104,
+                                    columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "space-y-2",
@@ -282,7 +338,7 @@ function LoginPage({ onLogin }) {
                                             children: "Email Address"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 92,
+                                            lineNumber: 142,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -293,7 +349,7 @@ function LoginPage({ onLogin }) {
                                                     children: "✉️"
                                                 }, void 0, false, {
                                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                                    lineNumber: 96,
+                                                    lineNumber: 146,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -306,19 +362,19 @@ function LoginPage({ onLogin }) {
                                                     disabled: loading
                                                 }, void 0, false, {
                                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                                    lineNumber: 97,
+                                                    lineNumber: 147,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 95,
+                                            lineNumber: 145,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 91,
+                                    lineNumber: 141,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -330,7 +386,7 @@ function LoginPage({ onLogin }) {
                                             children: "Password"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 110,
+                                            lineNumber: 160,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -341,7 +397,7 @@ function LoginPage({ onLogin }) {
                                                     children: "🔒"
                                                 }, void 0, false, {
                                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                                    lineNumber: 114,
+                                                    lineNumber: 164,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -354,7 +410,7 @@ function LoginPage({ onLogin }) {
                                                     disabled: loading
                                                 }, void 0, false, {
                                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                                    lineNumber: 115,
+                                                    lineNumber: 165,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -365,19 +421,19 @@ function LoginPage({ onLogin }) {
                                                     children: showPassword ? '👁️' : '👁️‍🗨️'
                                                 }, void 0, false, {
                                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                                    lineNumber: 124,
+                                                    lineNumber: 174,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 113,
+                                            lineNumber: 163,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 109,
+                                    lineNumber: 159,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -392,7 +448,7 @@ function LoginPage({ onLogin }) {
                                             disabled: loading
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 136,
+                                            lineNumber: 186,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -401,13 +457,13 @@ function LoginPage({ onLogin }) {
                                             children: "Remember me"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 144,
+                                            lineNumber: 194,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 135,
+                                    lineNumber: 185,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -422,19 +478,19 @@ function LoginPage({ onLogin }) {
                                                 className: "w-4 h-4 border-2 border-accent-foreground/30 border-t-accent-foreground rounded-full animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/testras/components/pages/login-page.tsx",
-                                                lineNumber: 157,
+                                                lineNumber: 207,
                                                 columnNumber: 19
                                             }, this),
                                             "Signing in..."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/testras/components/pages/login-page.tsx",
-                                        lineNumber: 156,
+                                        lineNumber: 206,
                                         columnNumber: 17
                                     }, this) : 'Sign In Securely'
                                 }, void 0, false, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 149,
+                                    lineNumber: 199,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -445,34 +501,41 @@ function LoginPage({ onLogin }) {
                                             children: "Demo Credentials"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 166,
+                                            lineNumber: 216,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "mb-1",
-                                            children: "Email: demo@example.com"
+                                            children: "Client (Email: client@demo.com)"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 167,
+                                            lineNumber: 218,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            children: "Password: demo123"
+                                            children: "Admin (Email: admin@demo.com)"
                                         }, void 0, false, {
                                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                                            lineNumber: 168,
+                                            lineNumber: 219,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            children: "Password: demo123 (pour les deux)"
+                                        }, void 0, false, {
+                                            fileName: "[project]/testras/components/pages/login-page.tsx",
+                                            lineNumber: 220,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                                    lineNumber: 165,
+                                    lineNumber: 215,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                            lineNumber: 83,
+                            lineNumber: 95,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -481,33 +544,33 @@ function LoginPage({ onLogin }) {
                                 children: "🔐 Secure login powered by advanced encryption"
                             }, void 0, false, {
                                 fileName: "[project]/testras/components/pages/login-page.tsx",
-                                lineNumber: 173,
+                                lineNumber: 225,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/testras/components/pages/login-page.tsx",
-                            lineNumber: 172,
+                            lineNumber: 224,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/testras/components/pages/login-page.tsx",
-                    lineNumber: 65,
+                    lineNumber: 80,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/testras/components/pages/login-page.tsx",
-                lineNumber: 64,
+                lineNumber: 79,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/testras/components/pages/login-page.tsx",
-        lineNumber: 58,
+        lineNumber: 73,
         columnNumber: 5
     }, this);
 }
-_s(LoginPage, "+3vesw99yVS5E4RHiPUsaO6OcfY=");
+_s(LoginPage, "N5lQF6bV2paVtv5r+Nj14J7XP0E=");
 _c = LoginPage;
 var _c;
 __turbopack_context__.k.register(_c, "LoginPage");
@@ -3692,6 +3755,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/node_modules/next/navigation.js [app-client] (ecmascript)"); // <-- NOUVEL IMPORT
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$login$2d$page$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/components/pages/login-page.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$main$2d$interface$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/components/pages/main-interface.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$order$2d$confirmation$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/testras/components/pages/order-confirmation.tsx [app-client] (ecmascript)");
@@ -3706,21 +3770,37 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 function Home() {
     _s();
     const [showSplash, setShowSplash] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
     const [currentPage, setCurrentPage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('login');
     const [isAuthenticated, setIsAuthenticated] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [cartItems, setCartItems] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    // 🟢 NOUVEL ÉTAT : Pour stocker le rôle de l'utilisateur
+    const [userRole, setUserRole] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])() // <-- Initialisation du router
+    ;
     const handleSplashComplete = ()=>{
         setShowSplash(false);
     };
-    const handleLogin = ()=>{
+    // 🟢 MODIFICATION DE HANDLELOGIN : Accepte le rôle en argument
+    const handleLoginWithRole = (role)=>{
         setIsAuthenticated(true);
+        setUserRole(role);
+        // 🟢 LOGIQUE DE REDIRECTION BASÉE SUR LE RÔLE
+        if (role === 'admin') {
+            // Si c'est un Admin, on utilise le router pour rediriger vers la route /admin
+            // et on ne reste pas dans le flux Client (ce composant Home)
+            router.push('/admin');
+            return; // Arrête l'exécution pour éviter d'afficher l'interface client
+        }
+        // Si c'est un Client, on continue dans le flux normal (MainInterface)
         setCurrentPage('main');
     };
     const handleLogout = ()=>{
         setIsAuthenticated(false);
+        setUserRole(null); // Réinitialiser le rôle
         setCurrentPage('login');
     };
     const handleProceedToCheckout = ()=>{
@@ -3736,6 +3816,9 @@ function Home() {
         setCartItems([]);
         setCurrentPage('main');
     };
+    // Si l'utilisateur est un Admin et que la redirection n'a pas encore eu lieu,
+    // ce composant ne devrait rien afficher d'autre que le splash screen.
+    // Cependant, grâce à router.push('/admin'), le composant ne devrait pas rester monté longtemps.
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
         className: "min-h-screen bg-background",
         children: [
@@ -3743,49 +3826,63 @@ function Home() {
                 onComplete: handleSplashComplete
             }, void 0, false, {
                 fileName: "[project]/testras/app/page.tsx",
-                lineNumber: 49,
+                lineNumber: 75,
                 columnNumber: 22
             }, this),
-            !isAuthenticated ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$login$2d$page$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                onLogin: handleLogin
+            !isAuthenticated ? // 🟢 Utilisation de la nouvelle prop et fonction
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$login$2d$page$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                onLoginWithRole: handleLoginWithRole
             }, void 0, false, {
                 fileName: "[project]/testras/app/page.tsx",
-                lineNumber: 52,
+                lineNumber: 85,
                 columnNumber: 9
-            }, this) : currentPage === 'main' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$main$2d$interface$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+            }, this) : currentPage === 'main' && userRole === 'client' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$main$2d$interface$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 cartItems: cartItems,
                 setCartItems: setCartItems,
                 onCheckout: handleProceedToCheckout,
                 onLogout: handleLogout
             }, void 0, false, {
                 fileName: "[project]/testras/app/page.tsx",
-                lineNumber: 54,
+                lineNumber: 87,
                 columnNumber: 9
-            }, this) : currentPage === 'confirmation' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$order$2d$confirmation$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+            }, this) : currentPage === 'confirmation' && userRole === 'client' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$order$2d$confirmation$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 cartItems: cartItems,
                 onBack: handleBackToShopping,
                 onProceedToPayment: handleProceedToPayment
             }, void 0, false, {
                 fileName: "[project]/testras/app/page.tsx",
-                lineNumber: 61,
+                lineNumber: 94,
                 columnNumber: 9
-            }, this) : currentPage === 'payment' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$payment$2d$page$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+            }, this) : currentPage === 'payment' && userRole === 'client' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$components$2f$pages$2f$payment$2d$page$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 cartItems: cartItems,
                 onBack: ()=>setCurrentPage('confirmation'),
                 onComplete: handleCompleteOrder
             }, void 0, false, {
                 fileName: "[project]/testras/app/page.tsx",
-                lineNumber: 67,
+                lineNumber: 100,
                 columnNumber: 9
+            }, this) : // Optionnel: Afficher un loader si un rôle non géré (comme Admin) est trouvé
+            // avant que la redirection ne s'opère.
+            isAuthenticated && userRole === 'admin' && !showSplash ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex items-center justify-center min-h-screen",
+                children: "Redirection vers le tableau de bord Admin..."
+            }, void 0, false, {
+                fileName: "[project]/testras/app/page.tsx",
+                lineNumber: 109,
+                columnNumber: 13
             }, this) : null
         ]
     }, void 0, true, {
         fileName: "[project]/testras/app/page.tsx",
-        lineNumber: 48,
+        lineNumber: 74,
         columnNumber: 5
     }, this);
 }
-_s(Home, "t61AYpjM7QyyRIEjLKXwvbk6KMk=");
+_s(Home, "Cem0pN4jeQOTaMPVUtNgGRomKk0=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$testras$2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"]
+    ];
+});
 _c = Home;
 var _c;
 __turbopack_context__.k.register(_c, "Home");

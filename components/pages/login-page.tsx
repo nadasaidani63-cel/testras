@@ -3,18 +3,27 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils' // Assurez-vous d'avoir une fonction 'cn' (utility pour combiner Tailwind CSS)
 
+// --- NOUVEAUX TYPES ---
+type UserRole = 'client' | 'admin'
+
+// --- MODIFICATION DE L'INTERFACE DES PROPS ---
 interface LoginPageProps {
-  onLogin: () => void
+  // onLogin doit maintenant accepter le rôle pour la redirection
+  onLoginWithRole: (role: UserRole) => void
 }
 
-export default function LoginPage({ onLogin }: LoginPageProps) {
+export default function LoginPage({ onLoginWithRole }: LoginPageProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [rememberMe, setRememberMe] = useState(false)
+  
+  // 🟢 NOUVEL ÉTAT : Rôle de l'utilisateur
+  const [role, setRole] = useState<UserRole>('client')
 
   const validateForm = () => {
     setError('')
@@ -48,10 +57,16 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
     if (!validateForm()) return
     
     setLoading(true)
+    
+    // --- SIMULATION D'APPEL API ---
     await new Promise(resolve => setTimeout(resolve, 1500))
+    // Ici, en réalité, vous vérifieriez le rôle de l'utilisateur dans la base de données 
+    // en fonction de l'email/mot de passe et du rôle sélectionné.
+    
     setLoading(false)
     
-    onLogin()
+    // 🟢 PASSAGE DU RÔLE À LA FONCTION DE REDIRECTION/LOGIQUE PARENTE
+    onLoginWithRole(role)
   }
 
   return (
@@ -65,15 +80,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         <div className="bg-card rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 hover:shadow-3xl animate-fade-in">
           <div className="bg-gradient-to-r from-primary to-primary/80 p-8 text-center">
             
-            {/* ✅ CORRECTION: Utilisation de Flexbox pour aligner le logo et le titre sur la même ligne */}
             <div className="flex items-center justify-center gap-3">
               <img
                 src="/assets/app-logo/logo.png"
                 alt="ZigZag Logo"
-                // ✅ CLASSE DEMANDÉE : h-20 w-40. Cela déformera le logo s'il est carré.
                 className="h-12 w-12" 
               />
-              {/* ✅ ALIGNEMENT VERTICAL : my-auto centre le titre à côté du logo */}
               <h1 className="text-3xl font-bold text-white my-auto">ZigZag Delivery</h1>
             </div>
             
@@ -87,6 +99,44 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 <p className="text-sm text-destructive">{error}</p>
               </div>
             )}
+            
+            {/* 🟢 BLOC DE SÉLECTION DU RÔLE */}
+            <div className="space-y-2">
+                <label className="block text-sm font-medium text-foreground">
+                    Connexion en tant que
+                </label>
+                <div className="flex space-x-3">
+                    <Button
+                        type="button"
+                        onClick={() => setRole('client')}
+                        // Utilise cn() si disponible, sinon utilisez une classe conditionnelle simple
+                        className={cn(
+                            "flex-1 font-semibold transition-all duration-300",
+                            role === 'client' 
+                                ? "bg-accent hover:bg-accent/90 text-accent-foreground shadow-md" 
+                                : "bg-secondary hover:bg-secondary/80 text-foreground"
+                        )}
+                        disabled={loading}
+                    >
+                        Client
+                    </Button>
+                    <Button
+                        type="button"
+                        onClick={() => setRole('admin')}
+                        className={cn(
+                            "flex-1 font-semibold transition-all duration-300",
+                            role === 'admin' 
+                                ? "bg-accent hover:bg-accent/90 text-accent-foreground shadow-md" 
+                                : "bg-secondary hover:bg-secondary/80 text-foreground"
+                        )}
+                        disabled={loading}
+                    >
+                        Administrateur
+                    </Button>
+                </div>
+            </div>
+            {/* 🟢 FIN DU BLOC DE SÉLECTION DU RÔLE */}
+
 
             <div className="space-y-2">
               <label htmlFor="email" className="block text-sm font-medium text-foreground">
@@ -164,8 +214,10 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
 
             <div className="bg-muted/50 rounded-lg p-4 text-center text-xs text-muted-foreground border border-border/50 transform transition-all hover:bg-muted/70">
               <p className="font-semibold text-foreground mb-1">Demo Credentials</p>
-              <p className="mb-1">Email: demo@example.com</p>
-              <p>Password: demo123</p>
+              {/* Ces identifiants démo devraient être ajustés pour simuler les deux rôles */}
+              <p className="mb-1">Client (Email: client@demo.com)</p>
+              <p>Admin (Email: admin@demo.com)</p>
+              <p>Password: demo123 (pour les deux)</p>
             </div>
           </form>
 
