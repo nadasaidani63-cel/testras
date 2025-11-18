@@ -1,0 +1,36 @@
+[00:00:01.207] Server  LOG     
+[00:00:01.207] Server  LOG        We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+[00:00:01.208] Server  LOG        The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+[00:00:01.209] Server  LOG        	- include was updated to add '.next/dev/types/**/*.ts'
+[00:00:01.209] Server  LOG     
+[00:00:01.209] Server  LOG        The following mandatory changes were made to your tsconfig.json:
+
+[00:00:01.210] Server  LOG        	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+[00:00:01.210] Server  LOG     
+[00:00:01.405] Server  LOG      ✓ Ready in 966ms
+[00:00:30.114] Server  LOG      ○ Compiling / ...
+[00:00:33.303] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:42.160] Server  LOG      ✓ Compiled in 88ms
+[00:01:49.673] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:00.522] Server  LOG      ✓ Compiled in 63ms
+[00:03:01.721] Server  LOG      ✓ Compiled in 70ms
+[00:03:05.131] Server  LOG      ✓ Compiled in 90ms
+[00:03:12.272] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:06:17.989] Server  LOG      ✓ Compiled in 57ms
+[00:07:37.853] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:10:37.433] Server  LOG      ✓ Compiled in 57ms
+[00:10:46.758] Server  LOG      ✓ Compiled in 72ms
+[00:11:02.481] Server  LOG      ✓ Compiled in 79ms
+[00:11:32.434] Server  LOG      ✓ Compiled in 83ms
+[00:12:24.303] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:12:26.682] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:13:29.022] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:14:01.756] Server  LOG      ✓ Compiled in 98ms
+[00:14:02.787] Server  LOG      ✓ Compiled in 55ms
+[00:14:03.020] Browser ERROR   An empty string ("") was passed to the %s attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to %s instead of an empty string. src src
+[00:14:08.814] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:14:17.822] Server  LOG      ✓ Compiled in 84ms
+[00:14:18.052] Browser ERROR   An empty string ("") was passed to the %s attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to %s instead of an empty string. src src
+[00:14:19.022] Server  LOG      ✓ Compiled in 49ms
+[00:37:01.471] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
